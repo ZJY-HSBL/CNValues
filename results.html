@@ -234,6 +234,18 @@
             </div>
         </div>
     </div>
+    <section class="cn-export-panel" aria-label="分享测试结果">
+        <button type="button" id="cn-export-image" class="cn-export-button">保存结果图片</button>
+        <p id="cn-export-status" role="status" aria-live="polite"></p>
+        <div id="cn-export-preview" hidden>
+            <img id="cn-export-img" alt="CN Values 测试结果分享图">
+            <div class="cn-export-actions">
+                <a id="cn-export-download" class="cn-export-button" download>下载 PNG</a>
+                <button type="button" id="cn-export-share" class="cn-export-button" hidden>系统分享</button>
+            </div>
+            <p>手机端也可长按图片保存；图片在本机生成，不上传答题数据。</p>
+        </div>
+    </section>
 </main>
 
 <div class="fixed-action-btn">
@@ -243,6 +255,7 @@
 </div>
 
 <div class="cn-source">原版：<a href="https://github.com/CNValues/cnvalues.github.io">CN Values Team</a> · <a href="https://github.com/ZJY-HSBL/CNValues">本版本源代码</a> · <a href="license.txt">AGPL-3.0</a> · 界面修改版</div>
+<script defer src="js/share-image.js?v=1"></script>
 </body>
 
 </html>

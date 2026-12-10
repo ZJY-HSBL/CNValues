@@ -79,3 +79,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #739db7;outline-offset:3p
 @media(max-width:800px){.cn-results main.equal-height-row{grid-template-columns:1fr}.cn-results .card .card-content{padding:20px}.cn-results #special-row>div{width:calc(33.333% - 8px)!important}}
 @media(max-width:480px){nav.teal{height:60px;line-height:60px}.cn-axes{grid-template-columns:repeat(2,1fr)}.cn-quiz main.equal-height-row{padding:20px 0}.cn-quiz .card{min-height:160px}.cn-results .collection-item.row>.col>span{font-size:.73rem}.cn-results .progress{height:12px}.cn-source{padding-bottom:66px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Result export controls */
+.cn-export-panel{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cn-export-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#fff!important;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+.cn-export-button:disabled{opacity:.55;cursor:wait}
+.cn-export-panel [hidden]{display:none!important}
+#cn-export-status{margin:10px 0;color:var(--muted);font-size:.9rem}
+#cn-export-img{display:block;width:min(100%,540px);height:auto;margin:16px auto;border:1px solid var(--line);border-radius:12px}
+.cn-export-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+#cn-export-preview p{color:var(--muted);font-size:.85rem}

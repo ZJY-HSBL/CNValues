@@ -15,3 +15,9 @@ scoring, ideology and special-label definitions, images and license.
 Original source: https://github.com/CNValues/cnvalues.github.io
 Fork source: https://github.com/ZJY-HSBL/CNValues
 License: AGPL-3.0 (see license.txt).
+
+## Result image export (2026-12-10)
+
+- Added client-side PNG preview, download and optional native file sharing.
+- Dynamic image height retains all displayed special labels, including original icons when loaded.
+- Export reads rendered results; original data and scoring scripts remain untouched.
