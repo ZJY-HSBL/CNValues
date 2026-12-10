@@ -48,7 +48,8 @@ chown root:root /usr/local/bin/cnvalues-action-deploy
 chmod 0755 /usr/local/bin/cnvalues-action-deploy
 runuser -u "$user" -- /usr/local/bin/cnvalues-action-deploy
 # Only add an HTTP vhost when this domain has no active server_name.
-if ! nginx -T 2>/dev/null | grep -E '^[[:space:]]*server_name[[:space:]]' | grep -Fq "$host"; then
+nginx_dump="$(nginx -T 2>/dev/null)"
+if ! grep -Eq '^[[:space:]]*server_name[[:space:]]+([^;]*[[:space:]])?cnvalues\.haishengbulang\.cn([[:space:];]|$)' <<< "$nginx_dump"; then
   [[ ! -e "$conf" ]] || { echo "Existing $conf needs manual inspection." >&2; exit 1; }
   cat > "$conf" <<'NGINX'
 server {
