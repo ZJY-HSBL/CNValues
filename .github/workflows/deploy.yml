@@ -1,30 +1,20 @@
-name: Deploy CN Values
+name: Check CN Values
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: cnvalues-production
-  cancel-in-progress: false
 jobs:
-  deploy:
-    if: github.repository == 'ZJY-HSBL/CNValues' && github.ref == 'refs/heads/main'
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - name: Deploy over restricted SSH
-        shell: bash
-        env:
-          DEPLOY_KEY: ${{ secrets.CNVALUES_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.CNVALUES_KNOWN_HOSTS }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check required files
         run: |
           set -euo pipefail
-          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS" || { echo "Configure deployment secrets first."; exit 1; }
-          umask 077
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-          printf '%s\n' "$DEPLOY_KEY" > "$tmp/key"
-          printf '%s\n' "$KNOWN_HOSTS" > "$tmp/known_hosts"
-          ssh -i "$tmp/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$tmp/known_hosts" -o ConnectTimeout=15 cnvalues-deploy@cnvalues.haishengbulang.cn deploy
+          for file in index.html quiz.html results.html info/questions.js info/ideologies.js info/specials.js license.txt; do test -s "$file"; done
+          for file in js/*.js info/*.js; do node --check "$file"; done
+          bash -n deploy/setup-server.sh
